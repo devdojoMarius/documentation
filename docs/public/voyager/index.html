@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <style>
+    body { height: 100%; margin: 0; width: 100%; overflow: hidden; }
+    #voyager { height: 100vh; }
+  </style>
+
+  <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/graphql-voyager/dist/voyager.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/graphql-voyager/dist/voyager.standalone.js"></script>
+</head>
+
+<body>
+<div id="voyager">Loading...</div>
+
+<script>
+  fetch('./schema.json')
+          .then((res) => {
+            if (!res.ok) throw new Error(`schema.json HTTP ${res.status}`);
+            return res.json();
+          })
+          .then((introspection) => {
+            GraphQLVoyager.renderVoyager(document.getElementById('voyager'), {
+              introspection,
+            });
+          })
+          .catch((err) => {
+            document.getElementById('voyager').innerText =
+                    'Failed to load schema.json: ' + err.message;
+            console.error(err);
+          });
+</script>
+</body>
+</html>

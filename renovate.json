@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "dependencyDashboard": true,
+  "labels": [
+    "dependencies",
+    "docs"
+  ],
+  "enabledManagers": [
+    "npm"
+  ],
+  "packageRules": [
+    {
+      "matchDepTypes": [
+        "dependencies",
+        "devDependencies"
+      ],
+      "groupName": "npm dependencies",
+      "schedule": [
+        "after 2am and before 4am"
+      ]
+    },
+    {
+      "matchPackageNames": [
+        "vitepress",
+        "vitepress-plugin-mermaid",
+        "vitepress-plugin-search"
+      ],
+      "groupName": "VitePress plugins",
+      "labels": [
+        "vitepress"
+      ]
+    }
+  ],
+  "npm": {
+    "enabled": true
+  }
+}

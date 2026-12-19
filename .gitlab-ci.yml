@@ -1,0 +1,43 @@
+image: node:20
+
+stages:
+  - renovate
+  - build
+  - deploy
+
+cache:
+  paths:
+    - node_modules/
+
+renovate:
+  stage: renovate
+  image: renovate/renovate:latest
+  variables:
+    RENOVATE_PLATFORM: "gitlab"
+    RENOVATE_ENDPOINT: "$CI_API_V4_URL"
+  script:
+    - renovate "$CI_PROJECT_PATH"
+  rules:
+    - if: '$RUN_RENOVATE == "true"'
+
+
+build_docs:
+  stage: build
+  script:
+    - npm ci
+    - npm run docs:build
+  artifacts:
+    paths:
+      - docs/.vitepress/dist
+    expire_in: 1 hour
+
+pages:
+  stage: deploy
+  script:
+    - npm ci
+    - mv docs/.vitepress/dist public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
